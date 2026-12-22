@@ -1,89 +1,31 @@
 {
-  "name": "node-api-course",
-  "version": "1.0.0",
-  "description": "",
+  "name": "places-api",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "postinstall": "npm run build",
-    "build": "tsc",
-    "dev": "concurrently -k \"tsc -w\" \"nodemon --on-change-only dist/server.js\"",
-    "test": "jest --coverage --verbose --passWithNoTests"
+    "start": "node src/server.ts",
+    "worker": "node src/worker.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 test/*.test.ts"
   },
-  "jest": {
-    "verbose": true,
-    "transform": {
-      "^.+\\.tsx?$": "ts-jest"
-    },
-    "testRegex": "(/__tests__/.*|(\\.|/)(test|spec))\\.(jsx?|tsx?)$",
-    "moduleFileExtensions": [
-      "ts",
-      "tsx",
-      "js",
-      "jsx",
-      "json",
-      "node"
-    ],
-    "modulePathIgnorePatterns": [
-      "<rootDir>/dist/"
-    ]
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "@types/amqplib": "^0.5.16",
-    "@types/axios": "^0.14.0",
-    "@types/bcryptjs": "^2.4.2",
-    "@types/compression": "^1.7.0",
-    "@types/cookie-parser": "^1.4.2",
-    "@types/cors": "^2.8.6",
-    "@types/csurf": "^1.9.36",
-    "@types/dotenv": "^8.2.0",
-    "@types/express": "^4.17.6",
-    "@types/express-rate-limit": "^5.0.0",
-    "@types/express-winston": "^4.0.0",
-    "@types/got": "^9.6.11",
-    "@types/helmet": "0.0.47",
-    "@types/jsonwebtoken": "^8.5.0",
-    "@types/node": "^14.0.5",
-    "@types/pg": "^7.14.7",
-    "@types/pg-format": "^1.0.1",
-    "@types/redis": "^2.8.22",
-    "@types/request-promise": "^4.1.46",
-    "@types/supertest": "^2.0.9",
-    "@types/swagger-ui-express": "^4.1.2",
-    "@types/winston": "^2.4.4",
-    "amqplib": "^0.6.0",
-    "axios": "^0.19.2",
-    "bcryptjs": "^2.4.3",
-    "compression": "^1.7.4",
-    "cookie-parser": "^1.4.5",
-    "cors": "^2.8.5",
-    "csurf": "^1.11.0",
-    "dotenv": "^8.2.0",
-    "express": "^4.17.1",
-    "express-async-errors": "^3.1.1",
-    "express-rate-limit": "^5.1.3",
-    "express-winston": "^4.0.3",
-    "got": "^11.1.4",
-    "helmet": "^3.22.0",
-    "jsonwebtoken": "^8.5.1",
-    "pg": "^8.5.1",
-    "pg-format": "^1.0.4",
-    "pm2": "^4.5.0",
-    "rand-token": "^1.0.1",
-    "redis": "^3.0.2",
-    "request-promise": "^4.2.6",
-    "supertest": "^4.0.2",
-    "swagger-ui-express": "^4.1.4",
-    "typescript": "^3.9.3",
-    "winston": "^3.2.1",
-    "winston-transport-sentry-node": "^0.3.1"
+    "amqplib": "^2.4.4",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "pg": "^8.23.1",
+    "redis": "^6.4.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/jest": "^25.2.3",
-    "concurrently": "^5.2.0",
-    "jest": "^26.0.1",
-    "nodemon": "^2.0.4",
-    "ts-jest": "^26.0.0"
+    "@types/amqplib": "^0.10.8",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
   }
 }
